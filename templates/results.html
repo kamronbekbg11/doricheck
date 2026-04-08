@@ -1,0 +1,592 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="results-hero">
+    <div class="results-hero-container">
+        <a href="/" class="back-link">
+            <span class="back-arrow">←</span>
+            Yangi tekshiruv
+        </a>
+        <h1 class="results-title">Tekshiruv natijalari</h1>
+    </div>
+</section>
+
+<!-- Summary Card -->
+<section class="summary-section">
+    <div class="summary-container">
+        <div class="summary-card risk-{{ results.summary.overall_risk }}">
+            <div class="summary-header">
+                <div class="risk-badge risk-badge-{{ results.summary.overall_risk }}">
+                    {% if results.summary.overall_risk == 'high' %}
+                    🚨 Yuqori xavf
+                    {% elif results.summary.overall_risk == 'medium' %}
+                    ⚡ O'rtacha xavf
+                    {% elif results.summary.overall_risk == 'low' %}
+                    ℹ️ Past xavf
+                    {% else %}
+                    ✅ Xavfsiz
+                    {% endif %}
+                </div>
+                <div class="summary-stats">
+                    <span class="stat-pill">{{ results.summary.total_drugs }} ta dori</span>
+                    <span class="stat-pill">{{ results.summary.total_interactions }} ta o'zaro ta'sir</span>
+                </div>
+            </div>
+            <p class="summary-message">{{ results.summary.overall_message }}</p>
+
+            {% if results.summary.total_interactions > 0 %}
+            <div class="risk-counts">
+                {% if results.summary.high_count > 0 %}
+                <span class="risk-count high">🔴 {{ results.summary.high_count }} yuqori</span>
+                {% endif %}
+                {% if results.summary.medium_count > 0 %}
+                <span class="risk-count medium">🟡 {{ results.summary.medium_count }} o'rtacha</span>
+                {% endif %}
+                {% if results.summary.low_count > 0 %}
+                <span class="risk-count low">🟢 {{ results.summary.low_count }} past</span>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Resolved Drugs -->
+<section class="drugs-section">
+    <div class="drugs-container">
+        <h2 class="section-title-sm">
+            <span class="title-icon">💊</span>
+            Aniqlangan dorilar
+        </h2>
+        <div class="drugs-grid">
+            {% for drug in results.resolved_drugs %}
+            <div class="drug-card">
+                <div class="drug-card-header">
+                    <h3 class="drug-name">{{ drug.drug_info.name }}</h3>
+                    <span class="drug-category">{{ drug.drug_info.category }}</span>
+                </div>
+                <p class="drug-generic">{{ drug.drug_info.generic_name }}</p>
+                <p class="drug-description">{{ drug.drug_info.description }}</p>
+                {% if drug.confidence < 100 %}
+                <div class="confidence-bar">
+                    <span class="confidence-label">Moslik: {{ drug.confidence }}%</span>
+                    <div class="confidence-track">
+                        <div class="confidence-fill" style="width: {{ drug.confidence }}%"></div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if results.unresolved_drugs %}
+    <div class="unresolved-alert">
+        <span class="alert-icon">⚠️</span>
+        <div>
+            <strong>Aniqlanmagan dorilar:</strong>
+            <span>{{ results.unresolved_drugs | join(', ') }}</span>
+            <p class="alert-hint">Dori nomini to'g'ri yozing yoki boshqa nomini sinab ko'ring.</p>
+        </div>
+    </div>
+    {% endif %}
+    </div>
+</section>
+
+<!-- AI Analysis — Comprehensive 4-Panel Layout -->
+{% if results.ai_analysis %}
+<section class="ai-section">
+    <div class="ai-container">
+        <h2 class="section-title-sm">
+            <span class="title-icon">🧠</span>
+            AI tahlili (Google Gemini)
+        </h2>
+        <p class="ai-note">
+            Quyidagi natijalar Google Gemini AI tomonidan tahlil qilingan.
+            AI tibbiy ma'lumotlar asosida chuqur diagnostika va xavf baholashni amalga oshiradi.
+        </p>
+
+        <!-- ═══════════ SIMPTOM TAHLILI ═══════════ -->
+        {% if results.ai_analysis.symptom_analysis and results.ai_analysis.symptom_analysis.identified_conditions %}
+        <div class="ai-panel symptom-panel">
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <span class="panel-icon">🩺</span>
+                    Simptom tahlili — Aniqlangan kasalliklar
+                </h3>
+            </div>
+
+            {% if results.ai_analysis.symptom_analysis.general_assessment %}
+            <p class="panel-assessment">{{ results.ai_analysis.symptom_analysis.general_assessment }}</p>
+            {% endif %}
+
+            <div class="conditions-grid">
+                {% for condition in results.ai_analysis.symptom_analysis.identified_conditions %}
+                <div class="condition-card">
+                    <div class="condition-header">
+                        <h4 class="condition-name">{{ condition.condition_name }}</h4>
+                        <span class="condition-confidence">{{ condition.confidence_percent }}%</span>
+                    </div>
+                    <div class="confidence-track">
+                        <div class="confidence-fill {% if condition.confidence_percent >= 70 %}high{% elif condition.confidence_percent >= 40 %}medium{% else %}low{% endif %}"
+                            style="width: {{ condition.confidence_percent }}%"></div>
+                    </div>
+                    <p class="condition-desc">{{ condition.description }}</p>
+                    {% if condition.key_symptoms %}
+                    <div class="condition-symptoms">
+                        <span class="detail-label-sm">Mos simptomlar:</span>
+                        {% for s in condition.key_symptoms %}
+                        <span class="symptom-tag">{{ s }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if condition.recommended_tests %}
+                    <div class="condition-tests">
+                        <span class="detail-label-sm">Tavsiya etiladigan tekshiruvlar:</span>
+                        <ul>
+                            {% for t in condition.recommended_tests %}
+                            <li>{{ t }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ═══════════ DORI SAMARADORLIGI ═══════════ -->
+        {% if results.ai_analysis.drug_efficacy %}
+        <div class="ai-panel efficacy-panel">
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <span class="panel-icon">💊</span>
+                    Dori samaradorligi — Kasallikka mosligi
+                </h3>
+            </div>
+            <div class="efficacy-grid">
+                {% for item in results.ai_analysis.drug_efficacy %}
+                <div class="efficacy-card efficacy-{{ item.efficacy }}">
+                    <div class="efficacy-header">
+                        <span class="efficacy-drug">{{ item.drug_name }}</span>
+                        <span class="efficacy-arrow">→</span>
+                        <span class="efficacy-condition">{{ item.condition_name }}</span>
+                    </div>
+                    <div class="efficacy-badge efficacy-badge-{{ item.efficacy }}">
+                        {% if item.efficacy == 'samarali' %}
+                        ✅ Samarali
+                        {% elif item.efficacy == 'qisman_samarali' %}
+                        ⚡ Qisman samarali
+                        {% elif item.efficacy == 'samarasiz' %}
+                        ❌ Samarasiz
+                        {% elif item.efficacy == 'zararli' %}
+                        🚨 Zararli
+                        {% else %}
+                        ℹ️ {{ item.efficacy }}
+                        {% endif %}
+                    </div>
+                    <p class="efficacy-explanation">{{ item.explanation }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <!-- ═══════════ 1-PANEL: DRUG-DRUG INTERACTIONS ═══════════ -->
+        {% if results.ai_analysis.drug_drug_interactions and results.ai_analysis.drug_drug_interactions.interactions %}
+        <div class="ai-panel ddi-panel">
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <span class="panel-icon">⚡</span>
+                    1-Panel: Dori-Dori o'zaro ta'siri
+                </h3>
+            </div>
+
+            <!-- Overall AI Risk -->
+            <div class="ai-overall-card ai-risk-{{ results.ai_analysis.drug_drug_interactions.overall_risk_level }}">
+                <div class="ai-overall-header">
+                    <div class="ai-risk-badge ai-risk-badge-{{ results.ai_analysis.drug_drug_interactions.overall_risk_level }}">
+                        {% if results.ai_analysis.drug_drug_interactions.overall_risk_level == 3 %}
+                        🚨 3-sinf — Yuqori xavf
+                        {% elif results.ai_analysis.drug_drug_interactions.overall_risk_level == 2 %}
+                        ⚡ 2-sinf — O'rtacha xavf
+                        {% else %}
+                        ✅ 1-sinf — Past xavf
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="ai-overall-summary">{{ results.ai_analysis.drug_drug_interactions.overall_summary }}</p>
+            </div>
+
+            <!-- Individual drug-drug interactions -->
+            {% for interaction in results.ai_analysis.drug_drug_interactions.interactions %}
+            <div class="ai-interaction-card ai-interaction-risk-{{ interaction.risk_level }}">
+                <div class="ai-interaction-header">
+                    <div class="interaction-drugs">
+                        <span class="drug-pill">{{ interaction.drug1 }}</span>
+                        <span class="interaction-arrow">⚡</span>
+                        <span class="drug-pill">{{ interaction.drug2 }}</span>
+                    </div>
+                    <span class="ai-level-badge ai-level-{{ interaction.risk_level }}">
+                        {% if interaction.risk_level == 3 %}
+                        🔴 3-sinf
+                        {% elif interaction.risk_level == 2 %}
+                        🟡 2-sinf
+                        {% else %}
+                        🟢 1-sinf
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="ai-interaction-body">
+                    {% if interaction.interaction_type %}
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">⚙️ Turi:</h4>
+                        <p class="detail-text type-badge">{{ interaction.interaction_type }}</p>
+                    </div>
+                    {% endif %}
+                    {% if interaction.mechanism %}
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">🔬 Mexanizm:</h4>
+                        <p class="detail-text">{{ interaction.mechanism }}</p>
+                    </div>
+                    {% endif %}
+                    {% if interaction.clinical_effect %}
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">🏥 Klinik ta'sir:</h4>
+                        <p class="detail-text">{{ interaction.clinical_effect }}</p>
+                    </div>
+                    {% endif %}
+                    <!-- Fallback for old format -->
+                    {% if interaction.interaction_description %}
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">📋 O'zaro ta'sir:</h4>
+                        <p class="detail-text">{{ interaction.interaction_description }}</p>
+                    </div>
+                    {% endif %}
+                    {% if interaction.clinical_explanation %}
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">🏥 Klinik tushuntirish:</h4>
+                        <p class="detail-text">{{ interaction.clinical_explanation }}</p>
+                    </div>
+                    {% endif %}
+                    <div class="interaction-recommendation">
+                        <h4 class="detail-label">💡 Tavsiya:</h4>
+                        <p class="recommendation-text">{{ interaction.recommendation or interaction.recommended_action }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- ═══════════ 2-PANEL: DRUG-DISEASE INTERACTIONS ═══════════ -->
+        {% if results.ai_analysis.drug_disease_interactions %}
+        <div class="ai-panel ddi-disease-panel">
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <span class="panel-icon">🏥</span>
+                    2-Panel: Dori-Kasallik ta'siri
+                </h3>
+            </div>
+
+            {% for item in results.ai_analysis.drug_disease_interactions %}
+            <div class="disease-interaction-card disease-risk-{{ item.risk_level }}">
+                <div class="disease-interaction-header">
+                    <div class="interaction-drugs">
+                        <span class="drug-pill">{{ item.drug_name }}</span>
+                        <span class="interaction-arrow">🏥</span>
+                        <span class="drug-pill condition-pill">{{ item.condition_name }}</span>
+                    </div>
+                    <span class="ai-level-badge ai-level-{{ item.risk_level }}">
+                        {% if item.risk_level == 3 %}
+                        🔴 3-sinf
+                        {% elif item.risk_level == 2 %}
+                        🟡 2-sinf
+                        {% else %}
+                        🟢 1-sinf
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="ai-interaction-body">
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">📋 Ta'sir:</h4>
+                        <p class="detail-text">{{ item.interaction_description }}</p>
+                    </div>
+                    {% if item.contraindications %}
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">🚫 Kontraindikatsiyalar:</h4>
+                        <p class="detail-text">{{ item.contraindications }}</p>
+                    </div>
+                    {% endif %}
+                    {% if item.side_effects %}
+                    <div class="interaction-detail">
+                        <h4 class="detail-label">⚠️ Nojo'ya ta'sirlar:</h4>
+                        <div class="side-effects-tags">
+                            {% for se in item.side_effects %}
+                            <span class="side-effect-tag">{{ se }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="interaction-recommendation">
+                        <h4 class="detail-label">💡 Tavsiya:</h4>
+                        <p class="recommendation-text">{{ item.recommendation }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- ═══════════ DORI YO'RIQNOMALARI ═══════════ -->
+        {% if results.ai_analysis.drug_instructions %}
+        <div class="ai-panel instructions-panel">
+            <div class="panel-header">
+                <h3 class="panel-title">
+                    <span class="panel-icon">📋</span>
+                    Dori yo'riqnomalari (Med24 formati)
+                </h3>
+            </div>
+
+            {% for instr in results.ai_analysis.drug_instructions %}
+            <div class="instruction-card">
+                <div class="instruction-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4 class="instruction-drug-name">💊 {{ instr.drug_name }}</h4>
+                    <span class="instruction-group">{{ instr.pharmacological_group }}</span>
+                    <span class="instruction-toggle">▼</span>
+                </div>
+                <div class="instruction-body">
+                    <div class="instruction-section">
+                        <h5>📌 Qo'llanilishi</h5>
+                        <p>{{ instr.indications }}</p>
+                    </div>
+                    <div class="instruction-section">
+                        <h5>💉 Dozalash tartibi</h5>
+                        <p>{{ instr.dosage }}</p>
+                    </div>
+                    <div class="instruction-section">
+                        <h5>📝 Qo'llash usuli</h5>
+                        <p>{{ instr.administration }}</p>
+                    </div>
+                    {% if instr.side_effects_detail %}
+                    <div class="instruction-section">
+                        <h5>⚠️ Nojo'ya ta'sirlar</h5>
+                        {% if instr.side_effects_detail.common %}
+                        <div class="se-category">
+                            <span class="se-label">Tez-tez:</span>
+                            {% for se in instr.side_effects_detail.common %}
+                            <span class="se-tag common">{{ se }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% if instr.side_effects_detail.uncommon %}
+                        <div class="se-category">
+                            <span class="se-label">Kam uchraydi:</span>
+                            {% for se in instr.side_effects_detail.uncommon %}
+                            <span class="se-tag uncommon">{{ se }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% if instr.side_effects_detail.serious %}
+                        <div class="se-category">
+                            <span class="se-label">Jiddiy:</span>
+                            {% for se in instr.side_effects_detail.serious %}
+                            <span class="se-tag serious">{{ se }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {% if instr.contraindications %}
+                    <div class="instruction-section">
+                        <h5>🚫 Kontraindikatsiyalar</h5>
+                        <p>{{ instr.contraindications }}</p>
+                    </div>
+                    {% endif %}
+                    {% if instr.warnings %}
+                    <div class="instruction-section">
+                        <h5>⚡ Ogohlantirishlar</h5>
+                        <p>{{ instr.warnings }}</p>
+                    </div>
+                    {% endif %}
+                    {% if instr.storage %}
+                    <div class="instruction-section">
+                        <h5>📦 Saqlash</h5>
+                        <p>{{ instr.storage }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Database Interactions -->
+{% if results.interactions %}
+<section class="interactions-section">
+    <div class="interactions-container">
+        <h2 class="section-title-sm">
+            <span class="title-icon">🔬</span>
+            Ma'lumotlar bazasidagi o'zaro ta'sirlar
+        </h2>
+
+        {% for interaction in results.interactions %}
+        <div class="interaction-card severity-{{ interaction.severity }}">
+            <div class="interaction-header">
+                <div class="interaction-drugs">
+                    <span class="drug-pill">{{ interaction.drug1_name }}</span>
+                    <span class="interaction-arrow">⚡</span>
+                    <span class="drug-pill">{{ interaction.drug2_name }}</span>
+                </div>
+                <span class="severity-badge severity-{{ interaction.severity }}">
+                    {% if interaction.severity == 'high' %}
+                    🔴 Yuqori xavf
+                    {% elif interaction.severity == 'medium' %}
+                    🟡 O'rtacha xavf
+                    {% else %}
+                    🟢 Past xavf
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="interaction-body">
+                <div class="interaction-detail">
+                    <h4 class="detail-label">📋 Ta'sir:</h4>
+                    <p class="detail-text">{{ interaction.effect }}</p>
+                </div>
+
+                <div class="interaction-detail">
+                    <h4 class="detail-label">🔬 Mexanizm:</h4>
+                    <p class="detail-text">{{ interaction.mechanism }}</p>
+                </div>
+
+                <div class="interaction-detail">
+                    <h4 class="detail-label">⚙️ Turi:</h4>
+                    <p class="detail-text type-badge">{{ interaction.type }}</p>
+                </div>
+
+                <div class="interaction-recommendation">
+                    <h4 class="detail-label">💡 Tavsiya:</h4>
+                    <p class="recommendation-text">{{ interaction.recommendation }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ML Predictions -->
+{% if results.ml_predictions %}
+<section class="predictions-section">
+    <div class="predictions-container">
+        <h2 class="section-title-sm">
+            <span class="title-icon">🤖</span>
+            AI bashorati (ML model)
+        </h2>
+        <p class="predictions-note">
+            Quyidagi natijalar sun'iy intellekt modeli tomonidan bashorat qilingan.
+            Ular ma'lumotlar bazasida mavjud emas va aniqlik darajasi farq qilishi mumkin.
+        </p>
+
+        {% for prediction in results.ml_predictions %}
+        <div class="interaction-card severity-{{ prediction.severity }} ml-prediction">
+            <div class="interaction-header">
+                <div class="interaction-drugs">
+                    <span class="drug-pill">{{ prediction.drug1_name }}</span>
+                    <span class="interaction-arrow">🤖</span>
+                    <span class="drug-pill">{{ prediction.drug2_name }}</span>
+                </div>
+                <span class="severity-badge severity-{{ prediction.severity }}">
+                    {% if prediction.severity == 'high' %}
+                    🔴 Yuqori xavf
+                    {% elif prediction.severity == 'medium' %}
+                    🟡 O'rtacha xavf
+                    {% else %}
+                    🟢 Past xavf
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="interaction-body">
+                <div class="interaction-detail">
+                    <h4 class="detail-label">🤖 AI bashorati:</h4>
+                    <p class="detail-text">{{ prediction.effect }}</p>
+                </div>
+
+                <div class="confidence-section">
+                    <h4 class="detail-label">📊 Ishonchlilik:</h4>
+                    <div class="prob-bars">
+                        <div class="prob-bar-item">
+                            <span class="prob-label">Yuqori xavf</span>
+                            <div class="prob-track">
+                                <div class="prob-fill high" style="width: {{ prediction.probabilities.high }}%"></div>
+                            </div>
+                            <span class="prob-value">{{ prediction.probabilities.high }}%</span>
+                        </div>
+                        <div class="prob-bar-item">
+                            <span class="prob-label">O'rtacha xavf</span>
+                            <div class="prob-track">
+                                <div class="prob-fill medium" style="width: {{ prediction.probabilities.medium }}%">
+                                </div>
+                            </div>
+                            <span class="prob-value">{{ prediction.probabilities.medium }}%</span>
+                        </div>
+                        <div class="prob-bar-item">
+                            <span class="prob-label">Past xavf</span>
+                            <div class="prob-track">
+                                <div class="prob-fill low" style="width: {{ prediction.probabilities.low }}%"></div>
+                            </div>
+                            <span class="prob-value">{{ prediction.probabilities.low }}%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interaction-recommendation">
+                    <h4 class="detail-label">💡 Tavsiya:</h4>
+                    <p class="recommendation-text">{{ prediction.recommendation }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- No Interactions -->
+{% if not results.interactions and not results.ml_predictions %}
+<section class="no-interactions-section">
+    <div class="no-interactions-container">
+        <div class="no-interactions-card">
+            <span class="no-interactions-icon">✅</span>
+            <h2>O'zaro ta'sir topilmadi</h2>
+            <p>Kiritilgan dorilar o'rtasida ma'lum o'zaro ta'sir aniqlanmadi.
+                Biroq, har doim shifokor bilan maslahatlashing.</p>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Disclaimer -->
+<section class="disclaimer-section">
+    <div class="disclaimer-container">
+        <div class="disclaimer-card">
+            <h3>⚕️ Muhim eslatma</h3>
+            <p>Bu tizim faqat ma'lumot maqsadida yaratilgan va shifokor maslahatini almashtirmaydi.
+                Dori qo'llash bo'yicha qaror qabul qilishdan oldin har doim malakali shifokor yoki farmatsevt bilan
+                maslahatlashing.</p>
+        </div>
+    </div>
+</section>
+
+<section class="action-section">
+    <div class="action-container">
+        <a href="/" class="btn-new-check">
+            <span>🔄</span> Yangi tekshiruv o'tkazish
+        </a>
+    </div>
+</section>
+{% endblock %}

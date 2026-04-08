@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="about-hero">
+    <div class="about-hero-container">
+        <h1 class="about-title">Tizim haqida</h1>
+        <p class="about-subtitle">DoriCheck AI — sun'iy intellekt asosidagi dorilar o'zaro ta'sirini tekshirish tizimi
+        </p>
+    </div>
+</section>
+
+<section class="about-content">
+    <div class="about-container">
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-card-icon">🎯</div>
+                <h2>Loyiha maqsadi</h2>
+                <p>Ushbu loyiha sun'iy intellekt yordamida dorilar o'rtasidagi o'zaro ta'sirni aniqlaydigan aqlli tizim
+                    yaratishni maqsad qiladi. Tizim foydalanuvchi kiritgan dorilar ro'yxatini tahlil qilib, xavfli
+                    kombinatsiyalar haqida ogohlantiradi va ehtimoliy yon ta'sirlarni ko'rsatadi.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-card-icon">⚙️</div>
+                <h2>Ishlash prinsipi</h2>
+                <ol class="about-list">
+                    <li>Foydalanuvchi qabul qilayotgan dorilar nomini kiritadi</li>
+                    <li>NLP (tabiiy tilni qayta ishlash) dori nomlarini aniqlaydi</li>
+                    <li>Tizim ma'lumotlar bazasidan o'zaro ta'sirlarni topadi</li>
+                    <li>ML modeli noma'lum kombinatsiyalar xavfini bashorat qiladi</li>
+                    <li>Xavf darajasi va tavsiyalar ko'rsatiladi</li>
+                </ol>
+            </div>
+
+            <div class="about-card">
+                <div class="about-card-icon">🧠</div>
+                <h2>AI texnologiyalari</h2>
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">scikit-learn</span>
+                    <span class="tech-tag">Random Forest</span>
+                    <span class="tech-tag">NLP</span>
+                    <span class="tech-tag">Fuzzy Matching</span>
+                    <span class="tech-tag">Flask</span>
+                    <span class="tech-tag">NumPy</span>
+                    <span class="tech-tag">Pandas</span>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-card-icon">📊</div>
+                <h2>Model arxitekturasi</h2>
+                <p>AI tizimi dorilar o'rtasidagi aloqalarni aniqlash uchun <strong>RandomForestClassifier</strong>
+                    modelidan foydalanadi. Model dorilar kategoriyalari asosida xavf darajasini quyidagicha baholaydi:
+                </p>
+                <div class="risk-levels-about">
+                    <div class="risk-level-item">
+                        <span class="risk-dot green"></span>
+                        <div>
+                            <strong>Past xavf</strong>
+                            <p>Odatda xavfsiz kombinatsiya</p>
+                        </div>
+                    </div>
+                    <div class="risk-level-item">
+                        <span class="risk-dot yellow"></span>
+                        <div>
+                            <strong>O'rtacha xavf</strong>
+                            <p>Ehtiyotkorlik bilan qo'llash kerak</p>
+                        </div>
+                    </div>
+                    <div class="risk-level-item">
+                        <span class="risk-dot red"></span>
+                        <div>
+                            <strong>Yuqori xavf</strong>
+                            <p>Jiddiy salbiy ta'sir mumkin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-card full-width">
+                <div class="about-card-icon">🏥</div>
+                <h2>Foydalanish sohasi</h2>
+                <div class="use-cases">
+                    <div class="use-case">
+                        <span class="use-icon">🏥</span>
+                        <span>Shifoxonalar</span>
+                    </div>
+                    <div class="use-case">
+                        <span class="use-icon">💊</span>
+                        <span>Dorixonalar</span>
+                    </div>
+                    <div class="use-case">
+                        <span class="use-icon">📱</span>
+                        <span>Tibbiy ilovalar</span>
+                    </div>
+                    <div class="use-case">
+                        <span class="use-icon">🖥️</span>
+                        <span>Telemeditsina</span>
+                    </div>
+                    <div class="use-case">
+                        <span class="use-icon">❤️</span>
+                        <span>Sog'liq monitoring</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="action-section">
+    <div class="action-container">
+        <a href="/" class="btn-new-check">
+            <span>💊</span> Dorilarni tekshirish
+        </a>
+    </div>
+</section>
+{% endblock %}

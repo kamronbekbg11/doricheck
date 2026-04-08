@@ -1,0 +1,814 @@
+{
+    "interactions": [
+        {
+            "drug1": "warfarin",
+            "drug2": "aspirin",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Qon ketish xavfi keskin oshadi. Ikkala dori ham qon ivishiga ta'sir qiladi.",
+            "mechanism": "Warfarin qon ivish omillarini blokirovka qiladi, aspirin esa trombotsitlar funktsiyasini pasaytiradi. Birgalikda qo'llash qon ketish xavfini sezilarli oshiradi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak. Shifokor bilan zudlik bilan maslahatlashing."
+        },
+        {
+            "drug1": "warfarin",
+            "drug2": "ibuprofen",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Qon ketish xavfi oshadi va oshqozon yarasi xavfi kuchayadi.",
+            "mechanism": "NSAID dorilar trombotsitlar funktsiyasini pasaytiradi va oshqozon shilliq qavat himoyasini kamaytiradi.",
+            "recommendation": "NSAID dorilarni warfarin bilan birga qo'llamang. Acetaminophen (Paracetamol) muqobil sifatida ko'rib chiqing."
+        },
+        {
+            "drug1": "warfarin",
+            "drug2": "naproxen",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Qon ketish xavfi sezilarli darajada oshadi.",
+            "mechanism": "Naproxen trombotsitlar agregatsiyasini inhibitsiya qiladi va oshqozon shilliq qavatiga zarar yetkazadi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak. Og'riq uchun acetaminophen ishlatish tavsiya etiladi."
+        },
+        {
+            "drug1": "warfarin",
+            "drug2": "fluconazole",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Warfarin ta'siri kuchayadi, qon ketish xavfi oshadi.",
+            "mechanism": "Fluconazole CYP2C9 fermentini inhibitsiya qilib, warfarinning metabolizmini sekinlashtiradi.",
+            "recommendation": "Agar birgalikda qo'llash zarur bo'lsa, INR ni tez-tez tekshiring. Warfarin dozasini kamaytirish kerak bo'lishi mumkin."
+        },
+        {
+            "drug1": "warfarin",
+            "drug2": "erythromycin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Warfarin ta'siri kuchayadi.",
+            "mechanism": "Erythromycin CYP3A4 fermentini inhibitsiya qilib, warfarin metabolizmini sekinlashtiradi.",
+            "recommendation": "INR ni kuzatib boring. Dozani moslash kerak bo'lishi mumkin."
+        },
+        {
+            "drug1": "warfarin",
+            "drug2": "clarithromycin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Warfarin ta'siri kuchayadi, qon ketish xavfi ortadi.",
+            "mechanism": "Clarithromycin CYP3A4 va CYP1A2 fermentlarini inhibitsiya qiladi.",
+            "recommendation": "Birgalikda qo'llashdan saqlaning. Agar zarur bo'lsa, INR ni diqqat bilan kuzating."
+        },
+        {
+            "drug1": "warfarin",
+            "drug2": "rifampin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Warfarin ta'siri keskin kamayadi, tromboz xavfi oshadi.",
+            "mechanism": "Rifampin kuchli CYP fermentlar induseri bo'lib, warfarin metabolizmini tezlashtiradi.",
+            "recommendation": "Bu kombinatsiya juda xavfli. Boshqa antikoagulyant yoki antibiotik tanlash kerak."
+        },
+        {
+            "drug1": "warfarin",
+            "drug2": "metronidazole",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Warfarin ta'siri kuchayadi.",
+            "mechanism": "Metronidazole S-warfarin metabolizmini sekinlashtiradi.",
+            "recommendation": "INR ni tez-tez tekshiring. Warfarin dozasini kamaytirish zarur bo'lishi mumkin."
+        },
+        {
+            "drug1": "aspirin",
+            "drug2": "ibuprofen",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Oshqozon yarasi va qon ketish xavfi oshadi. Aspirinninh kardioprotektiv ta'siri kamayishi mumkin.",
+            "mechanism": "Ikkala NSAID dori ham COX fermentlarini inhibitsiya qiladi. Ibuprofen aspirinning trombotsitlarga qaytmas ta'sirini blokirovka qilishi mumkin.",
+            "recommendation": "Birgalikda qo'llashdan saqlaning. Agar ikkalasi ham zarur bo'lsa, aspirinni ibuprofendan kamida 30 daqiqa oldin qabul qiling."
+        },
+        {
+            "drug1": "aspirin",
+            "drug2": "naproxen",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Oshqozon-ichak trakti qon ketishi va yarasi xavfi oshadi.",
+            "mechanism": "Ikkala dori ham prostaglandin sintezini inhibitsiya qiladi.",
+            "recommendation": "Bir vaqtda ishlatmaslik kerak. Og'riq uchun bitta NSAID tanlang."
+        },
+        {
+            "drug1": "aspirin",
+            "drug2": "clopidogrel",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Qon ketish xavfi oshadi, lekin ba'zi hollarda ataylab birgalikda buyuriladi.",
+            "mechanism": "Ikkalasi ham trombotsitlar funktsiyasini turli yo'llar bilan pasaytiradi.",
+            "recommendation": "Faqat shifokor nazoratida qo'llash kerak. Ikki tomonlama antitrombotik terapiya (DAPT) sifatida qo'llanilishi mumkin."
+        },
+        {
+            "drug1": "lisinopril",
+            "drug2": "spironolactone",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Giperkalemiya (qonda kaliy oshishi) xavfi juda yuqori.",
+            "mechanism": "ACE inhibitorlar va kaliy saqlovchi diuretiklar ikkalasi ham kaliy chiqarilishini kamaytiradi.",
+            "recommendation": "Agar birgalikda qo'llash zarur bo'lsa, qon kaliy darajasini tez-tez tekshiring."
+        },
+        {
+            "drug1": "lisinopril",
+            "drug2": "losartan",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "RAAS tizimining ikki tomonlama blokirovkasi — buyrak yetishmovchiligi va giperkalemiya xavfi.",
+            "mechanism": "ACE inhibitor va ARB birgalikda qo'llash RAAS tizimini haddan tashqari blokirovka qiladi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak. Bitta RAAS blokirovkasi etarli."
+        },
+        {
+            "drug1": "lisinopril",
+            "drug2": "ibuprofen",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "ACE inhibitorning qon bosimini pasaytirish ta'siri kamayadi. Buyrak funktsiyasi yomonlashishi mumkin.",
+            "mechanism": "NSAID dorilar prostaglandin sintezini blokirovka qilib, buyrak qon oqimini kamaytiradi.",
+            "recommendation": "Uzoq muddatli birgalikda qo'llamang. Buyrak funktsiyasini muntazam tekshiring."
+        },
+        {
+            "drug1": "metformin",
+            "drug2": "insulin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Gipoglikemiya (qand pasayishi) xavfi oshadi.",
+            "mechanism": "Ikkala dori ham qon qandini pasaytiradi. Birgalikda qo'llash haddan tashqari qand pasayishiga olib kelishi mumkin.",
+            "recommendation": "Qon qandini tez-tez tekshiring. Insulin dozasini shifokor bilan moslang."
+        },
+        {
+            "drug1": "metformin",
+            "drug2": "ciprofloxacin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Qon qandida kutilmagan o'zgarishlar — gipoglikemiya yoki giperglikemiya.",
+            "mechanism": "Fluroquinolonlar qon qandi regulyatsiyasiga ta'sir qilishi mumkin.",
+            "recommendation": "Qon qandini diqqat bilan kuzating."
+        },
+        {
+            "drug1": "simvastatin",
+            "drug2": "erythromycin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Rhabdomyoliz (mushak emirilishi) xavfi juda yuqori.",
+            "mechanism": "Erythromycin CYP3A4 ni inhibitsiya qilib, simvastatin konsentratsiyasini keskin oshiradi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak! Boshqa antibiotik tanlang."
+        },
+        {
+            "drug1": "simvastatin",
+            "drug2": "clarithromycin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Rhabdomyoliz xavfi oshadi.",
+            "mechanism": "Clarithromycin CYP3A4 ni kuchli inhibitsiya qiladi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak. Azithromycin muqobil sifatida ko'rib chiqing."
+        },
+        {
+            "drug1": "simvastatin",
+            "drug2": "ketoconazole",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Simvastatin darajasi 10 barobar oshishi va rhabdomyoliz xavfi.",
+            "mechanism": "Ketoconazole kuchli CYP3A4 inhibitori.",
+            "recommendation": "Bu kombinatsiya mutlaqo taqiqlangan."
+        },
+        {
+            "drug1": "simvastatin",
+            "drug2": "fluconazole",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Mushak shikastlanishi va rhabdomyoliz xavfi.",
+            "mechanism": "Fluconazole CYP3A4 ni inhibitsiya qiladi.",
+            "recommendation": "Simvastatin o'rniga boshqa statin (rosuvastatin) ko'rib chiqing."
+        },
+        {
+            "drug1": "simvastatin",
+            "drug2": "diltiazem",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Simvastatin darajasi oshadi, rhabdomyoliz xavfi.",
+            "mechanism": "Diltiazem CYP3A4 ni o'rtacha darajada inhibitsiya qiladi.",
+            "recommendation": "Simvastatin dozasi 10mg dan oshmasligi kerak. Yoki boshqa statin tanlang."
+        },
+        {
+            "drug1": "simvastatin",
+            "drug2": "verapamil",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Simvastatin darajasi oshadi va rhabdomyoliz xavfi.",
+            "mechanism": "Verapamil CYP3A4 ni inhibitsiya qiladi.",
+            "recommendation": "Simvastatin dozasi 10mg dan oshmasligi kerak."
+        },
+        {
+            "drug1": "atorvastatin",
+            "drug2": "clarithromycin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Mushak shikastlanishi xavfi oshadi.",
+            "mechanism": "Clarithromycin CYP3A4 ni inhibitsiya qilib, atorvastatin darajasini oshiradi.",
+            "recommendation": "Boshqa antibiotik tanlash yoki rosuvastatin ga o'tish tavsiya etiladi."
+        },
+        {
+            "drug1": "atorvastatin",
+            "drug2": "ketoconazole",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Atorvastatin darajasi oshadi, mushak shikastlanishi xavfi.",
+            "mechanism": "Ketoconazole kuchli CYP3A4 inhibitori.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "fluoxetine",
+            "drug2": "tramadol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi — hayotga tahdid soladigan holat.",
+            "mechanism": "Ikkalasi ham serotonin darajasini oshiradi. Birgalikda qo'llash haddan tashqari serotonin to'planishiga olib keladi.",
+            "recommendation": "Bu kombinatsiya juda xavfli! Shifokorga zudlik bilan xabar bering."
+        },
+        {
+            "drug1": "fluoxetine",
+            "drug2": "sertraline",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi.",
+            "mechanism": "Ikkita SSRI birgalikda qo'llash serotonin darajasini haddan tashqari oshiradi.",
+            "recommendation": "Ikki SSRI ni birgalikda qo'llamang. Bitta antidepressant tanlang."
+        },
+        {
+            "drug1": "fluoxetine",
+            "drug2": "morphine",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi.",
+            "mechanism": "SSRI va opioidlarning birgalikda serotonergik ta'siri.",
+            "recommendation": "Diqqat bilan kuzating. Og'riq boshqaruvini shifokor bilan muhokama qiling."
+        },
+        {
+            "drug1": "sertraline",
+            "drug2": "tramadol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi.",
+            "mechanism": "Ikkalasi ham serotonin qayta so'rilishini inhibitsiya qiladi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak. Og'riq uchun boshqa dori tanlang."
+        },
+        {
+            "drug1": "citalopram",
+            "drug2": "tramadol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi.",
+            "mechanism": "Ikkalasi ham serotonergik ta'sirga ega.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "escitalopram",
+            "drug2": "tramadol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi.",
+            "mechanism": "Serotonin to'planishi xavfi yuqori.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "duloxetine",
+            "drug2": "tramadol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi.",
+            "mechanism": "SNRI va tramadol serotonergik ta'sirni kuchaytiradi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "venlafaxine",
+            "drug2": "tramadol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi xavfi yuqori.",
+            "mechanism": "Ikkalasi ham serotonin va norepinefrin darajalarini oshiradi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "diazepam",
+            "drug2": "morphine",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Nafas qisishi va o'lim xavfi.",
+            "mechanism": "Benzodiazepinlar va opioidlar birgalikda markaziy asab tizimini keskin bosadi.",
+            "recommendation": "Bu kombinatsiya o'ta xavfli! FDA ogohlantirish bergan. Birgalikda qo'llamang."
+        },
+        {
+            "drug1": "diazepam",
+            "drug2": "codeine",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Markaziy asab tizimi depressiyasi — nafas qisishi va o'lim xavfi.",
+            "mechanism": "Ikkala dori ham MAS ni bosadi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "diazepam",
+            "drug2": "tramadol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Nafas qisishi, ortiqcha uyquchilik va o'lim xavfi.",
+            "mechanism": "Benzodiazepinlar va opioidlar MAS ni birgalikda bosadi.",
+            "recommendation": "Bu kombinatsiya juda xavfli."
+        },
+        {
+            "drug1": "alprazolam",
+            "drug2": "morphine",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Nafas qisishi va o'lim xavfi.",
+            "mechanism": "Benzodiazepinlar va opioidlar birgalikda MAS ni bosadi.",
+            "recommendation": "FDA ogohlantirish bergan. Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "alprazolam",
+            "drug2": "codeine",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "MAS depressiyasi — nafas to'xtashi xavfi.",
+            "mechanism": "Benzodiazepinlar va opioidlar MAS ni bosadi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "alprazolam",
+            "drug2": "zolpidem",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Ortiqcha sedatsiya, nafas qisishi xavfi.",
+            "mechanism": "Ikkalasi ham GABA retseptorlariga ta'sir qiladi va MAS ni bosadi.",
+            "recommendation": "Bu kombinatsiya xavfli. Birgalikda qo'llamang."
+        },
+        {
+            "drug1": "clonazepam",
+            "drug2": "morphine",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Nafas qisishi va o'lim xavfi.",
+            "mechanism": "Benzodiazepinlar va opioidlar MAS ni bosadi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "sildenafil",
+            "drug2": "nitroglycerin",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Qon bosimi keskin pasayishi (og'ir gipotenziya) — hayotga xavf.",
+            "mechanism": "Ikkalasi ham nitrik oksid yo'li orqali qon tomirlarini kengaytiradi.",
+            "recommendation": "Bu kombinatsiya mutlaqo taqiqlangan! Sildenafil va nitratlar hech qachon birgalikda qo'llanilmasligi kerak."
+        },
+        {
+            "drug1": "digoxin",
+            "drug2": "furosemide",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Digoxin toksikligi xavfi oshadi.",
+            "mechanism": "Furosemide gipokalemiyaga sabab bo'ladi, bu esa digoxin toksikligini kuchaytiradi.",
+            "recommendation": "Kaliy darajasini tez-tez tekshiring. Kaliy preparatlari tavsiya etilishi mumkin."
+        },
+        {
+            "drug1": "digoxin",
+            "drug2": "verapamil",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Digoxin darajasi oshadi, toksiklik xavfi.",
+            "mechanism": "Verapamil digoxin klirensini kamaytiradi va P-glikoproteini inhibitsiya qiladi.",
+            "recommendation": "Digoxin dozasini kamaytirish va darajasini kuzatish kerak."
+        },
+        {
+            "drug1": "digoxin",
+            "drug2": "amiodarone",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Digoxin darajasi 2 baravar oshishi mumkin.",
+            "mechanism": "Amiodarone digoxin klirensini kamaytiradi.",
+            "recommendation": "Digoxin dozasini yarmiga kamaytiring va darajasini kuzating."
+        },
+        {
+            "drug1": "lithium",
+            "drug2": "ibuprofen",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Lithium toksikligi xavfi.",
+            "mechanism": "NSAID dorilar buyrak orqali lithium chiqarilishini kamaytiradi.",
+            "recommendation": "NSAID bilan birgalikda qo'llashdan saqlaning. Lithium darajasini kuzating."
+        },
+        {
+            "drug1": "lithium",
+            "drug2": "naproxen",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Lithium toksikligi xavfi.",
+            "mechanism": "NSAID buyrak lithium klirensini kamaytiradi.",
+            "recommendation": "NSAID bilan birgalikda qo'llamang."
+        },
+        {
+            "drug1": "lithium",
+            "drug2": "lisinopril",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Lithium darajasi oshadi, toksiklik xavfi.",
+            "mechanism": "ACE inhibitorlar buyrak orqali lithium chiqarilishini kamaytiradi.",
+            "recommendation": "Lithium darajasini tez-tez kuzating."
+        },
+        {
+            "drug1": "lithium",
+            "drug2": "hydrochlorothiazide",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Lithium toksikligi xavfi.",
+            "mechanism": "Tiazid diuretiklar natriy va suv chiqarishni oshiradi, lekin lithium qayta so'rilishini kuchaytiradi.",
+            "recommendation": "Lithium darajasini diqqat bilan kuzating. Dozani moslash zarur."
+        },
+        {
+            "drug1": "methotrexate",
+            "drug2": "ibuprofen",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Methotrexate toksikligi xavfi juda yuqori.",
+            "mechanism": "NSAID dorilar methotrexate buyrak klirensini kamaytiradi va darajasini oshiradi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak. Og'riq uchun acetaminophen ishlatish tavsiya etiladi."
+        },
+        {
+            "drug1": "methotrexate",
+            "drug2": "naproxen",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Methotrexate toksikligi kuchayadi.",
+            "mechanism": "NSAID methotrexate chiqarilishini sekinlashtiradi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak."
+        },
+        {
+            "drug1": "ciprofloxacin",
+            "drug2": "levothyroxine",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Levothyroxine so'rilishi kamayadi.",
+            "mechanism": "Ciprofloxacin levothyroxine ning oshqozon-ichak traktidan so'rilishiga to'sqinlik qilishi mumkin.",
+            "recommendation": "Ikki dori orasida kamida 4 soat farq bilan qabul qiling."
+        },
+        {
+            "drug1": "omeprazole",
+            "drug2": "clopidogrel",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Clopidogrelning antitrombotik ta'siri keskin kamayadi.",
+            "mechanism": "Omeprazole CYP2C19 ni inhibitsiya qilib, clopidogrel metabolizmi (faollashishi)ni blokirovka qiladi.",
+            "recommendation": "Omeprazole o'rniga pantoprazole ishlatish tavsiya etiladi."
+        },
+        {
+            "drug1": "ciprofloxacin",
+            "drug2": "theophylline",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Theophylline toksikligi — tutqanoq va aritmiya xavfi.",
+            "mechanism": "Ciprofloxacin CYP1A2 ni inhibitsiya qilib, theophylline metabolizmini sekinlashtiradi.",
+            "recommendation": "Bu kombinatsiyadan qochish kerak yoki theophylline dozasini 50% ga kamaytiring."
+        },
+        {
+            "drug1": "metoprolol",
+            "drug2": "verapamil",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Og'ir bradikardiya va yurak blokirovkasi xavfi.",
+            "mechanism": "Ikkalasi ham yurak o'tkazuvchanligini pasaytiradi va yurak urish tezligini kamaytiradi.",
+            "recommendation": "Bu kombinatsiya xavfli. Yurak monitoringi zarur."
+        },
+        {
+            "drug1": "metoprolol",
+            "drug2": "diltiazem",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Bradikardiya va gipotenziya xavfi.",
+            "mechanism": "Ikkalasi ham yurak urish tezligini pasaytiradi.",
+            "recommendation": "EKG va qon bosimi monitoringi zarur."
+        },
+        {
+            "drug1": "metoprolol",
+            "drug2": "fluoxetine",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Metoprolol ta'siri kuchayishi mumkin — bradikardiya va gipotenziya.",
+            "mechanism": "Fluoxetine CYP2D6 ni inhibitsiya qilib, metoprolol metabolizmini sekinlashtiradi.",
+            "recommendation": "Metoprolol dozasini kamaytirish kerak bo'lishi mumkin."
+        },
+        {
+            "drug1": "propranolol",
+            "drug2": "insulin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Gipoglikemiya alomatlarini yashiradi (taxikardiya, terlash).",
+            "mechanism": "Beta-blokerlar gipoglikemiyaga javob sifatida chiqariladigan katekolaminlar ta'sirini blokirovka qiladi.",
+            "recommendation": "Qon qandini tez-tez tekshiring. Tanlab ta'sir qiluvchi beta-bloker (bisoprolol) afzalroq."
+        },
+        {
+            "drug1": "propranolol",
+            "drug2": "metformin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Gipoglikemiya alomatlari yashirinadi.",
+            "mechanism": "Beta-blokerlar gipoglikemiya belgilarini maskirovka qiladi.",
+            "recommendation": "Qon qandini diqqat bilan kuzating."
+        },
+        {
+            "drug1": "phenytoin",
+            "drug2": "valproic_acid",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Murakkab ta'sir — phenytoin toksikligi yoki samarasizligi.",
+            "mechanism": "Valproic acid phenytoin ni plazma oqsillaridan siqib chiqaradi va metabolizmiga ta'sir qiladi.",
+            "recommendation": "Ikkala dorining qondagi darajasini diqqat bilan kuzating."
+        },
+        {
+            "drug1": "phenytoin",
+            "drug2": "carbamazepine",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Ikkalasining darajalari o'zgarishi mumkin.",
+            "mechanism": "Ikkalasi ham CYP fermentlar induseri bo'lib, bir-birining metabolizmini tezlashtiradi.",
+            "recommendation": "Qondagi darja darajalarini muntazam tekshiring."
+        },
+        {
+            "drug1": "phenytoin",
+            "drug2": "fluconazole",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Phenytoin darajasi oshadi va toksiklik xavfi.",
+            "mechanism": "Fluconazole CYP2C9 ni inhibitsiya qiladi.",
+            "recommendation": "Phenytoin darajasini kuzating va dozani moslang."
+        },
+        {
+            "drug1": "carbamazepine",
+            "drug2": "erythromycin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Carbamazepine toksikligi — bosh aylanishi, ikkilanib ko'rish, ataksiya.",
+            "mechanism": "Erythromycin CYP3A4 ni inhibitsiya qilib, carbamazepine darajasini oshiradi.",
+            "recommendation": "Boshqa antibiotik tanlash kerak."
+        },
+        {
+            "drug1": "carbamazepine",
+            "drug2": "fluoxetine",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Carbamazepine darajasi oshishi mumkin.",
+            "mechanism": "Fluoxetine CYP3A4 ni o'rtacha darajada inhibitsiya qiladi.",
+            "recommendation": "Carbamazepine darajasini kuzating."
+        },
+        {
+            "drug1": "prednisone",
+            "drug2": "ibuprofen",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Oshqozon yarasi va qon ketish xavfi oshadi.",
+            "mechanism": "Ikkalasi ham oshqozon shilliq qavatiga zarar yetkazadi.",
+            "recommendation": "Bu kombinatsiyadan iloji boricha saqlaning. Oshqozon himoya dorisi (PPI) qo'shish tavsiya etiladi."
+        },
+        {
+            "drug1": "prednisone",
+            "drug2": "aspirin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Oshqozon yarasi va qon ketish xavfi.",
+            "mechanism": "Steroidlar va NSAID lar oshqozonn shilliq qavatini birgalikda zaiflantiradi.",
+            "recommendation": "Oshqozon himoya dorisi (PPI) qo'shing."
+        },
+        {
+            "drug1": "prednisone",
+            "drug2": "metformin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Qon qandini nazorat qilish qiyinlashadi.",
+            "mechanism": "Kortikosteroidlar qon qandini oshiradi va metformin samaradorligini kamaytiradi.",
+            "recommendation": "Qon qandini tez-tez tekshiring. Diabet dorisi dozasini oshirish kerak bo'lishi mumkin."
+        },
+        {
+            "drug1": "prednisone",
+            "drug2": "insulin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Insulin ehtiyoji oshadi.",
+            "mechanism": "Kortikosteroidlar qon qandini oshiradi.",
+            "recommendation": "Insulin dozasini shifokor bilan moslang."
+        },
+        {
+            "drug1": "gabapentin",
+            "drug2": "morphine",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Ortiqcha sedatsiya va nafas qisishi xavfi.",
+            "mechanism": "Ikkalasi ham MAS ni bosadi.",
+            "recommendation": "Past dozalarda boshlang va diqqat bilan kuzating."
+        },
+        {
+            "drug1": "gabapentin",
+            "drug2": "tramadol",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Ortiqcha sedatsiya va nafas qisishi xavfi.",
+            "mechanism": "Ikkalasi ham MAS ni bosadi.",
+            "recommendation": "Dozalarni kamaytiring va kuzating."
+        },
+        {
+            "drug1": "amlodipine",
+            "drug2": "simvastatin",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Simvastatin darajasi oshishi va mushak shikastlanishi xavfi.",
+            "mechanism": "Amlodipine CYP3A4 ni o'rtacha inhibitsiya qiladi.",
+            "recommendation": "Simvastatin dozasi 20mg dan oshmasligi kerak."
+        },
+        {
+            "drug1": "omeprazole",
+            "drug2": "levothyroxine",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Levothyroxine so'rilishi kamayadi.",
+            "mechanism": "PPI lar oshqozon kislotasini kamaytiradi va levothyroxine ning hato'g'ri so'rilishiga sabab bo'ladi.",
+            "recommendation": "Levothyroxine bo'sh qoringa, PPI dan kamida 4 soat oldin qabul qiling."
+        },
+        {
+            "drug1": "pantoprazole",
+            "drug2": "levothyroxine",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Levothyroxine so'rilishi kamayishi mumkin.",
+            "mechanism": "PPI lar oshqozon pH ni oshirib, levothyroxine so'rilishini kamaytiradi.",
+            "recommendation": "Levothyroxine bo'sh qoringa qabul qiling."
+        },
+        {
+            "drug1": "doxycycline",
+            "drug2": "warfarin",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Warfarin ta'siri kuchayishi va qon ketish xavfi.",
+            "mechanism": "Doxycycline ichak bakteriyalarini o'ldirib, K vitaminni kamaytiradi.",
+            "recommendation": "INR ni diqqat bilan kuzating."
+        },
+        {
+            "drug1": "acetaminophen",
+            "drug2": "warfarin",
+            "severity": "low",
+            "type": "pharmacodynamic",
+            "effect": "Uzoq muddatli qo'llashda warfarin ta'siri biroz kuchayishi mumkin.",
+            "mechanism": "Katta dozada acetaminophen qon ivish omillariga ta'sir qilishi mumkin.",
+            "recommendation": "Qisqa muddatli qo'llash xavfsiz. Uzoq muddatda INR ni kuzating."
+        },
+        {
+            "drug1": "cetirizine",
+            "drug2": "diazepam",
+            "severity": "low",
+            "type": "pharmacodynamic",
+            "effect": "Ortiqcha uyquchanlik.",
+            "mechanism": "Ikkalasi ham sedativ ta'sirga ega.",
+            "recommendation": "Mashina haydash va og'ir texnikadan foydalanishdan saqlaning."
+        },
+        {
+            "drug1": "loratadine",
+            "drug2": "erythromycin",
+            "severity": "low",
+            "type": "pharmacokinetic",
+            "effect": "Loratadine darajasi biroz oshishi mumkin.",
+            "mechanism": "Erythromycin loratadine metabolizmini sekinlashtiradi.",
+            "recommendation": "Odatda klinik ahamiyatga ega emas, lekin kuzatish tavsiya etiladi."
+        },
+        {
+            "drug1": "albuterol",
+            "drug2": "propranolol",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Albuterolning bronxlarni kengaytirish ta'siri blokirovka qilinadi, bronxospazm xavfi.",
+            "mechanism": "Propranolol (noselektiv beta-bloker) beta-2 retseptorlarni ham blokirovka qilib, albuterol ta'sirini yo'qqa chiqaradi.",
+            "recommendation": "Astmada noselektiv beta-blokerlar qo'llanilmasligi kerak. Selektiv beta-bloker (bisoprolol) tanlang."
+        },
+        {
+            "drug1": "metformin",
+            "drug2": "furosemide",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Metformin darajasi oshishi mumkin.",
+            "mechanism": "Furosemide metformin ning buyrak klirensini o'zgartirishi mumkin.",
+            "recommendation": "Buyrak funktsiyasini kuzating."
+        },
+        {
+            "drug1": "levothyroxine",
+            "drug2": "calcium",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Levothyroxine so'rilishi kamayadi.",
+            "mechanism": "Kaltsiy preparatlari levothyroxine bilan chelat hosil qiladi.",
+            "recommendation": "Ikki dori orasida kamida 4 soat farq bo'lishi kerak."
+        },
+        {
+            "drug1": "tamoxifen",
+            "drug2": "fluoxetine",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Tamoxifenning faol metabolitiga aylanishi blokirovka qilinadi, samaradorligi kamayadi.",
+            "mechanism": "Fluoxetine kuchli CYP2D6 inhibitori bo'lib, tamoxifen aktivatsiyasini to'xtatadi.",
+            "recommendation": "Tamoxifen bilan birga CYP2D6 ni inhibitsiya qilmaydigan antidepressant tanlash kerak (venlafaxine, citalopram)."
+        },
+        {
+            "drug1": "metoclopramide",
+            "drug2": "fluoxetine",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Ekstrapiramidal simptomlar va serotonin sindromi xavfi.",
+            "mechanism": "Ikkalasi ham serotonergik ta'sirga ega va metoclopramide dopaminni blokirovka qiladi.",
+            "recommendation": "Bu kombinatsiyadan saqlaning."
+        },
+        {
+            "drug1": "hydroxychloroquine",
+            "drug2": "azithromycin",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "QT intervali uzayishi va aritmiya xavfi.",
+            "mechanism": "Ikkalasi ham QT uzayishiga sabab bo'lishi mumkin.",
+            "recommendation": "Bu kombinatsiya faqat jiddiy klinik ko'rsatma bo'lganda va EKG monitoring ostida qo'llanilishi kerak."
+        },
+        {
+            "drug1": "valproic_acid",
+            "drug2": "carbamazepine",
+            "severity": "medium",
+            "type": "pharmacokinetic",
+            "effect": "Ikkalasining qondagi darajalari o'zgaradi — samaradorlik va xavfsizlik muammolari.",
+            "mechanism": "Carbamazepine valproic acid metabolizmini tezlashtiradi. Valproic acid carbamazepine ning faol metabolitini oshiradi.",
+            "recommendation": "Qondagi dorri darajalarini muntazam tekshiring."
+        },
+        {
+            "drug1": "spironolactone",
+            "drug2": "losartan",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Giperkalemiya xavfi juda yuqori.",
+            "mechanism": "Ikkalasi ham kaliy chiqarilishini kamaytiradi.",
+            "recommendation": "Kaliy darajasini tez-tez kuzating."
+        },
+        {
+            "drug1": "enalapril",
+            "drug2": "spironolactone",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Giperkalemiya xavfi yuqori.",
+            "mechanism": "ACE inhibitorlar va kaliy saqlovchi diuretiklar ikkalasi ham qon kaliyni oshiradi.",
+            "recommendation": "Kaliy darajasini diqqat bilan kuzating."
+        },
+        {
+            "drug1": "ramipril",
+            "drug2": "spironolactone",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Giperkalemiya xavfi.",
+            "mechanism": "ACE inhibitor + kaliy saqlovchi diuretik kombinatsiyasi.",
+            "recommendation": "Kaliy darajasini muntazam tekshiring."
+        },
+        {
+            "drug1": "fluoxetine",
+            "drug2": "lithium",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Serotonin sindromi va lithium toksikligi xavfi.",
+            "mechanism": "SSRI serotonin darajasini oshiradi va lithium bilan birgalikda neyrotoksiklik xavfini kuchaytiradi.",
+            "recommendation": "Diqqat bilan kuzating. Lithium darajasini tekshiring."
+        },
+        {
+            "drug1": "hydrochlorothiazide",
+            "drug2": "digoxin",
+            "severity": "high",
+            "type": "pharmacodynamic",
+            "effect": "Digoxin toksikligi xavfi.",
+            "mechanism": "Tiazid diuretik gipokalemiyaga sabab bo'lib, digoxin toksikligini kuchaytiradi.",
+            "recommendation": "Kaliy darajasini kuzating. Kaliy preparatlari tavsiya etilishi mumkin."
+        },
+        {
+            "drug1": "ondansetron",
+            "drug2": "tramadol",
+            "severity": "medium",
+            "type": "pharmacodynamic",
+            "effect": "Tramadolning og'riq qoldirish ta'siri kamayishi mumkin.",
+            "mechanism": "Ondansetron serotonin retseptorlarini blokirovka qilib, tramadolning analgetik ta'siriga to'sqinlik qilishi mumkin.",
+            "recommendation": "Boshqa qusishga qarshi dori tanlash mumkin."
+        },
+        {
+            "drug1": "rifampin",
+            "drug2": "simvastatin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Simvastatin samaradorligi keskin kamayadi.",
+            "mechanism": "Rifampin kuchli CYP3A4 induseri bo'lib, simvastatin metabolizmini juda tezlashtiradi.",
+            "recommendation": "Boshqa statin (rosuvastatin) tanlash kerak."
+        },
+        {
+            "drug1": "rifampin",
+            "drug2": "atorvastatin",
+            "severity": "high",
+            "type": "pharmacokinetic",
+            "effect": "Atorvastatin samaradorligi kamayadi.",
+            "mechanism": "Rifampin CYP3A4 induktsiyasi orqali atorvastatin metabolizmini tezlashtiradi.",
+            "recommendation": "Statin dozasini oshirish yoki rosuvastatin ga o'tish kerak."
+        }
+    ]
+}

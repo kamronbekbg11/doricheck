@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg-elements">
+        <div class="hero-circle circle-1"></div>
+        <div class="hero-circle circle-2"></div>
+        <div class="hero-circle circle-3"></div>
+    </div>
+    <div class="hero-container">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Sun'iy intellekt bilan ishlaydi
+        </div>
+        <h1 class="hero-title">
+            Dorilar o'zaro ta'sirini <br>
+            <span class="gradient-text">AI bilan tekshiring</span>
+        </h1>
+        <p class="hero-subtitle">
+            Qabul qilayotgan dorilaringiz nomini kiriting — tizim sun'iy intellekt yordamida
+            ularning bir-biriga ta'sirini tahlil qilib, xavf darajasini baholaydi.
+        </p>
+    </div>
+</section>
+
+<section class="checker-section">
+    <div class="checker-container">
+        <form id="checker-form" action="/check" method="POST" class="checker-form">
+            {% if error %}
+            <div class="alert alert-error">
+                <span class="alert-icon">⚠️</span>
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label class="form-label">
+                    <span class="label-icon">🔍</span>
+                    Dori nomini qidiring
+                </label>
+                <div class="search-input-wrapper">
+                    <input type="text" id="drug-search" class="form-input"
+                        placeholder="Dori nomini yozing (masalan: Aspirin, Warfarin...)" autocomplete="off">
+                    <div id="search-results" class="search-dropdown"></div>
+                </div>
+            </div>
+
+            <div class="selected-drugs-area">
+                <label class="form-label">
+                    <span class="label-icon">💊</span>
+                    Tanlangan dorilar
+                    <span class="drug-count" id="drug-count">0</span>
+                </label>
+                <div id="drug-chips" class="drug-chips">
+                    <p class="no-drugs-text" id="no-drugs-text">
+                        Hali dori tanlanmagan. Yuqoridagi qidiruv maydonidan dori qo'shing.
+                    </p>
+                </div>
+                <div id="hidden-inputs"></div>
+            </div>
+
+            <div class="form-group symptoms-group">
+                <label class="form-label">
+                    <span class="label-icon">🩺</span>
+                    Bemor shikoyatlari
+                    <span class="optional-badge">(ixtiyoriy)</span>
+                </label>
+                <textarea name="symptoms" id="symptoms-input" class="form-textarea"
+                    placeholder="Bemorning sog'liq holati yoki shikoyatlarini yozing (masalan: bosh og'rig'i, qon bosimi yuqori, qandli diabet, yo'tal 3 kundan beri...)"></textarea>
+                <p class="form-hint">
+                    💡 Simptomlar kiritilsa — AI kasallikni aniqlaydi, dori samaradorligini baholaydi va dori-kasallik ta'sirini tekshiradi.
+                </p>
+            </div>
+
+
+            <button type="submit" class="btn-check" id="btn-check" disabled>
+                <span class="btn-icon">🧬</span>
+                <span class="btn-text">O'zaro ta'sirni tekshirish</span>
+                <span class="btn-loader" id="btn-loader"></span>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="features-container">
+        <h2 class="section-title">Tizim qanday ishlaydi?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <span class="feature-icon">📝</span>
+                </div>
+                <h3 class="feature-title">1. Dorilarni kiriting</h3>
+                <p class="feature-desc">Qabul qilayotgan dorilaringiz nomini qidiring va ro'yxatga qo'shing.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <span class="feature-icon">🤖</span>
+                </div>
+                <h3 class="feature-title">2. AI tahlil qiladi</h3>
+                <p class="feature-desc">Sun'iy intellekt modeli dorilar kombinatsiyasini ma'lumotlar bazasi va ML
+                    algoritmi bilan tahlil qiladi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <span class="feature-icon">📊</span>
+                </div>
+                <h3 class="feature-title">3. Xavf darajasi</h3>
+                <p class="feature-desc">Har bir juftlik uchun xavf darajasi (past, o'rtacha, yuqori) aniqlanadi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <span class="feature-icon">💡</span>
+                </div>
+                <h3 class="feature-title">4. Tavsiyalar</h3>
+                <p class="feature-desc">Tizim xavfli kombinatsiyalar uchun tavsiyalar va ehtiyot choralarini taqdim
+                    etadi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="stats-container">
+        <div class="stat-card">
+            <span class="stat-number">70+</span>
+            <span class="stat-label">Dorilar bazasi</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">90+</span>
+            <span class="stat-label">Ma'lum o'zaro ta'sirlar</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">AI</span>
+            <span class="stat-label">ML bashorat modeli</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Har doim ishga tayyor</span>
+        </div>
+    </div>
+</section>
+{% endblock %}
